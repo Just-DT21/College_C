@@ -2,7 +2,7 @@
 int main() {
     int score;
     printf("Enter quiz score (0-10): ");
-    scanf("%d", &score);
+    if (scanf("%d", &score) != 1) return 1;
     if (score >= 9)
         printf("Grade: A\n");
     else if (score >= 7)

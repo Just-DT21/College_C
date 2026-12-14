@@ -2,8 +2,8 @@
 int main() {
     int a, b;
     printf("Enter two numbers: ");
-    scanf("%d %d", &a, &b);
-    if (a % b == 0 || b % a == 0)
+    if (scanf("%d %d", &a, &b) != 2) return 1;
+    if ((b != 0 && (long long)a % b == 0) || (a != 0 && (long long)b % a == 0))
         printf("One is a multiple of the other\n");
     else
         printf("Not multiples\n");

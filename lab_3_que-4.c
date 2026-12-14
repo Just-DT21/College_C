@@ -10,7 +10,7 @@ void convert_distance(float mm) {
 int main() {
     float mm;
     printf("Enter distance in mm: ");
-    scanf("%f", &mm);
+    if (scanf("%f", &mm) != 1) return 1;
     convert_distance(mm);
     return 0;
 }

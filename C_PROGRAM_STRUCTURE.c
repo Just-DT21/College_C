@@ -20,7 +20,7 @@ int main() {
         printf("3. Demonstrate Arrays\n");
         printf("4. Exit\n");
         printf("Enter your choice: ");
-        scanf("%d", &choice);
+        if (scanf("%d", &choice) != 1) return 1;
 
         switch (choice) {
             case 1:
@@ -113,7 +113,10 @@ void linearSearch() {
     int arr[10], n, key, found = 0;
     printf("\nLinear Search\n");
     printf("Enter the number of elements (max 10): ");
-    scanf("%d", &n);
+    if (scanf("%d", &n) != 1 || n < 1 || n > 10) {
+        puts("Enter 1 to 10 elements.");
+        return;
+    }
 
     printf("Enter %d elements:\n", n);
     for (int i = 0; i < n; i++) {
@@ -139,7 +142,10 @@ void bubbleSort() {
     int arr[10], n, temp;
     printf("\nBubble Sort\n");
     printf("Enter the number of elements (max 10): ");
-    scanf("%d", &n);
+    if (scanf("%d", &n) != 1 || n < 1 || n > 10) {
+        puts("Enter 1 to 10 elements.");
+        return;
+    }
 
     printf("Enter %d elements:\n", n);
     for (int i = 0; i < n; i++) {
@@ -168,12 +174,12 @@ void stringManipulation() {
     printf("\nString Manipulation\n");
 
     printf("Enter the first string: ");
-    scanf("%s", str1);
+    if (scanf("%49s", str1) != 1) return;
 
     printf("Enter the second string: ");
-    scanf("%s", str2);
+    if (scanf("%49s", str2) != 1) return;
 
-    printf("Length of first string: %lu\n", strlen(str1));
+    printf("Length of first string: %zu\n", strlen(str1));
     strcpy(str1, str2);
     printf("After copying, first string: %s\n", str1);
 }
