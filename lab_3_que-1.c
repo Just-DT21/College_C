@@ -11,7 +11,7 @@ void convert_seconds(int seconds) {
 int main() {
     int seconds;
     printf("Enter time in seconds: ");
-    scanf("%d", &seconds);
+    if (scanf("%d", &seconds) != 1) return 1;
     convert_seconds(seconds);
     return 0;
 }

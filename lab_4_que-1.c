@@ -2,7 +2,7 @@
 int main() {
     int n;
     printf("Enter a number: ");
-    scanf("%d", &n);
+    if (scanf("%d", &n) != 1) return 1;
     if (n % 2 == 0)
         printf("Even\n");
     else

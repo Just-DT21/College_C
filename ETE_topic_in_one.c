@@ -25,7 +25,11 @@ int main() {
 
     // Input and Output
     printf("Enter an integer: ");
-    scanf("%d", &num);
+    if (scanf("%d", &num) != 1 || num < 0 || num > 12) {
+        puts("Enter an integer from 0 to 12.");
+        return 1;
+    }
+    printf("pi = %.2f, grade = %c\n", pi, grade);
 
     // Decision-Making Control Statements
     if (num % 2 == 0) {
@@ -69,7 +73,7 @@ void displayStudent(struct Student s) {
 
 // Recursive Function for Factorial
 int factorial(int n) {
-    if (n == 1) return 1;
+    if (n <= 1) return 1;
     return n * factorial(n - 1);
 }
 
@@ -88,5 +92,5 @@ void arrayAndPointerDemo(int arr[], int size) {
         printf("%d ", *(ptr + i));
     }
     printf("\n");
-return 0;
+
 }

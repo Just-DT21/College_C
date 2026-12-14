@@ -3,7 +3,7 @@
 int main() {
     int day;
     printf("Enter a number (1-7) to represent the day of the week: ");
-    scanf("%d", &day);
+    if (scanf("%d", &day) != 1) return 1;
 
     switch (day) {
         case 1: printf("Sunday\n"); break;

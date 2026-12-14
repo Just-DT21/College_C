@@ -12,9 +12,9 @@ int main() {
     float temp;
     char unit;
     printf("Enter temperature: ");
-    scanf("%f", &temp);
+    if (scanf("%f", &temp) != 1) return 1;
     printf("Is it in Fahrenheit (F) or Centigrade (C)? ");
-    scanf(" %c", &unit);
+    if (scanf(" %c", &unit) != 1) return 1;
 
     if (unit == 'F' || unit == 'f') {
         printf("Temperature in Centigrade: %.2f\n", fahrenheit_to_centigrade(temp));

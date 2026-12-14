@@ -1,7 +1,7 @@
 #include <stdio.h>
 int main() {
     int n, bin = 0, place = 1;
-    scanf("%d", &n);
+    if (scanf("%d", &n) != 1) return 1;
     while (n > 0) {
         bin += (n % 2) * place;
         n /= 2;
